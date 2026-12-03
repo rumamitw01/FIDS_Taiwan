@@ -23,7 +23,7 @@
   const launcherBodyEl = $("launcher-body");
   const launcherCloseEl = $("launcher-close");
 
-  const DEFAULT_TIP = "滑鼠移至光點或卡片預覽座標，點擊開啟該機場專屬實景 FIDS 看板。";
+  const DEFAULT_TIP = "移至縣市區域、光點或卡片皆可選取，點擊開啟看板。";
 
   const airportMap = new Map(AIRPORT_LIST.map((a) => [a.code, a]));
   const state = {
@@ -78,10 +78,11 @@
       gratLines.push(`<text class="map-grat-label" x="${lon.x + 5}" y="34">${lon.deg}°E</text>`);
     }
     for (const lat of MAP.graticule.lats) {
-      gratLines.push(`<line class="map-grat-line" x1="370" y1="${lat.y}" x2="1230" y2="${lat.y}"/>`);
-      gratLines.push(`<text class="map-grat-label" x="378" y="${lat.y - 5}">${lat.deg}°N</text>`);
+      gratLines.push(`<line class="map-grat-line" x1="406" y1="${lat.y}" x2="1194" y2="${lat.y}"/>`);
+      gratLines.push(`<text class="map-grat-label" x="414" y="${lat.y - 6}">${lat.deg}°N</text>`);
     }
 
+    const zones = [];
     const leaders = [];
     const beacons = [];
 
@@ -90,26 +91,39 @@
       if (!geo) continue;
       const accent = accentOf(a);
       const isIntl = geo.group === "intl";
+      const zonePath = MAP.zones && MAP.zones[a.code];
+      if (zonePath) {
+        zones.push(`
+          <path class="map-zone ${isIntl ? "is-intl" : ""}"
+            data-code="${a.code}"
+            style="--accent:${accent}"
+            d="${zonePath}"
+            role="button"
+            aria-label="${geo.region || a.city} · ${a.code} ${a.zh}"/>`);
+      }
+
       const d = geo.line.map((pt, idx) => `${idx === 0 ? "M" : "L"}${pt[0]} ${pt[1]}`).join(" ");
       const endPt = geo.line[geo.line.length - 1];
 
       leaders.push(`
         <g class="leader-group ${isIntl ? "is-intl" : ""}" data-code="${a.code}" style="--accent:${accent}">
+          <path class="leader-hit" d="${d}"/>
           <path class="leader-glow" d="${d}"/>
           <path class="leader-line" d="${d}"/>
-          <circle class="leader-anchor" cx="${endPt[0]}" cy="${endPt[1]}" r="${isIntl ? 3.6 : 2.8}"/>
+          <circle class="leader-anchor" cx="${endPt[0]}" cy="${endPt[1]}" r="${isIntl ? 4.2 : 3.4}"/>
         </g>`);
 
       const [ox, oy] = MINI_LABEL_OFFSET[a.code] || [14, 4];
-      const ringR = isIntl ? 8.2 : 5.6;
-      const coreR = isIntl ? 3.5 : 2.5;
+      const ringR = isIntl ? 9.4 : 6.8;
+      const coreR = isIntl ? 4.0 : 3.0;
+      const hitR = (a.code === "MFK" || a.code === "LZN") ? 13 : (a.code === "WOT" || a.code === "CMJ" ? 18 : 22);
       beacons.push(`
         <g class="map-beacon ${isIntl ? "is-intl" : ""}" data-code="${a.code}" style="--accent:${accent}" tabindex="0" role="button" aria-label="${a.code} ${a.zh}">
-          ${isIntl ? `<circle class="beacon-pulse" cx="${geo.x}" cy="${geo.y}" r="${ringR + 1}"/>` : ""}
+          ${isIntl ? `<circle class="beacon-pulse" cx="${geo.x}" cy="${geo.y}" r="${ringR + 1.5}"/>` : ""}
           <circle class="beacon-ring" cx="${geo.x}" cy="${geo.y}" r="${ringR}"/>
           <circle class="beacon-core" cx="${geo.x}" cy="${geo.y}" r="${coreR}"/>
           <text class="beacon-code-mini" x="${(geo.x + ox).toFixed(1)}" y="${(geo.y + oy).toFixed(1)}">${a.code}</text>
-          <circle class="beacon-hit" cx="${geo.x}" cy="${geo.y}" r="16"/>
+          <circle class="beacon-hit" cx="${geo.x}" cy="${geo.y}" r="${hitR}"/>
         </g>`);
     }
 
@@ -132,15 +146,15 @@
 
       <!-- 海域與離島群標示 -->
       <g class="map-labels-layer" aria-hidden="true">
-        <text class="map-water-label" x="625" y="345" text-anchor="middle">臺灣海峽</text>
-        <text class="map-water-en" x="625" y="365" text-anchor="middle">TAIWAN STRAIT</text>
-        <text class="map-water-label" x="1162" y="418" text-anchor="middle">太平洋</text>
-        <text class="map-water-en" x="1162" y="438" text-anchor="middle">PACIFIC OCEAN</text>
-        <text class="map-island-tag" x="778" y="61" text-anchor="middle">馬祖</text>
-        <text class="map-island-tag" x="485" y="466" text-anchor="middle">金門</text>
-        <text class="map-island-tag" x="664" y="592" text-anchor="middle">澎湖</text>
-        <text class="map-island-tag" x="1047" y="812" text-anchor="middle">綠島</text>
-        <text class="map-island-tag" x="1058" y="942" text-anchor="middle">蘭嶼</text>
+        <text class="map-water-label" x="632" y="340" text-anchor="middle">臺灣海峽</text>
+        <text class="map-water-en" x="632" y="362" text-anchor="middle">TAIWAN STRAIT</text>
+        <text class="map-water-label" x="1146" y="458" text-anchor="middle">太平洋</text>
+        <text class="map-water-en" x="1146" y="480" text-anchor="middle">PACIFIC OCEAN</text>
+        <text class="map-island-tag" x="778" y="58" text-anchor="middle">馬祖</text>
+        <text class="map-island-tag" x="485" y="472" text-anchor="middle">金門</text>
+        <text class="map-island-tag" x="658" y="592" text-anchor="middle">澎湖</text>
+        <text class="map-island-tag" x="1047" y="814" text-anchor="middle">綠島</text>
+        <text class="map-island-tag" x="1058" y="944" text-anchor="middle">蘭嶼</text>
       </g>
 
       <!-- 臺灣本島與離島地形底圖 -->
@@ -149,6 +163,9 @@
         <path class="map-land" d="${MAP.land}"/>
         <path class="map-borders" d="${MAP.borders}"/>
       </g>
+
+      <!-- 17 座機場所在縣市／離島互動熱區（滑鼠移入整區即高亮並可點擊） -->
+      <g class="map-zones-layer">${zones.join("")}</g>
 
       <!-- 17 條無交叉拉出導引線 -->
       <g class="map-leaders-layer">${leaders.join("")}</g>
@@ -257,7 +274,7 @@
   function syncMapHighlight() {
     const focus = state.hot || state.selected;
 
-    document.querySelectorAll(".leader-group, .map-beacon, .map-chip").forEach((el) => {
+    document.querySelectorAll(".map-zone, .leader-group, .map-beacon, .map-chip").forEach((el) => {
       const c = el.dataset.code;
       const inFilter = matchesFilter(c);
       const isHot = c === state.hot;
@@ -273,7 +290,8 @@
         const a = airportMap.get(focus);
         const geo = MAP?.airports?.[focus];
         const coord = geo ? `${geo.lat.toFixed(2)}°N, ${geo.lon.toFixed(2)}°E` : "";
-        readoutEl.innerHTML = `<strong>${a.code}</strong> ${a.zh}<br/>${coord}${a.styleLabel ? ` · ${a.styleLabel}` : ""}`;
+        const reg = geo?.region ? `${geo.region} · ` : "";
+        readoutEl.innerHTML = `<strong>${a.code}</strong> ${a.zh}<br/>${reg}${coord}`;
       } else {
         readoutEl.textContent = DEFAULT_TIP;
       }
