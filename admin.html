@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FIDS 後端監控與配額管理台｜Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #111c35 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 32px 20px 60px;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-links {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text);
+      transition: 0.15s;
+    }
+    .btn:hover { background: #334155; }
+    .btn--primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .btn--primary:hover { background: #0369a1; }
+    .btn--warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .card__label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .card__val {
+      font-family: "Roboto Mono", monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card__sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge--ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge--warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .bar {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar__fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+    .kv-list {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      row-gap: 10px;
+      column-gap: 12px;
+      font-size: 0.92rem;
+    }
+    .kv-list dt { color: var(--muted); }
+    .kv-list dd { font-family: "Roboto Mono", "Noto Sans TC", monospace; color: #f8fafc; word-break: break-all; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+      color: #fff;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.95rem;
+    }
+    .toast {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #6ee7b7;
+    }
+    code {
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: "Roboto Mono", monospace;
+      font-size: 0.85em;
+      color: #bae6fd;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <h1>🛡️ FIDS 台灣機場看板 · 管理員監控後台</h1>
+      <div class="top-links">
+        <button class="btn" id="btn-reload">↻ 重新整理狀態</button>
+        <button class="btn btn--warn" id="btn-force-sync">⚡ 強制向 TDX 同步一次</button>
+        <a class="btn btn--primary" href="board.html?airport=TPE">前往桃機看板 →</a>
+        <a class="btn" href="index.html">機場首頁</a>
+      </div>
+    </header>
+
+    <!-- 四大核心指標 -->
+    <div class="grid">
+      <div class="card">
+        <div class="card__label">實際資料來源狀態</div>
+        <div id="st-source" style="margin: 6px 0;"><span class="badge badge--warn">讀取中…</span></div>
+        <div class="card__sub" id="st-strategy">排程策略：--</div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">當前快取更新週期</div>
+        <div class="card__val" id="st-ttl">-- 分鐘</div>
+        <div class="card__sub" id="st-remain">距離下次可更新：--</div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">本月累計點數 / 免費額度上限</div>
+        <div class="card__val"><span id="st-points">0.000</span> <small style="font-size:0.9rem;color:var(--muted)">/ 3.000 點</small></div>
+        <div class="bar"><div class="bar__fill" id="bar-points"></div></div>
+        <div class="card__sub" id="st-kb">累計傳輸量：-- KB（單次壓縮 ~28 KB）</div>
+      </div>
+
+      <div class="card">
+        <div class="card__label">呼叫次數（今日 / 本月）</div>
+        <div class="card__val"><span id="st-day-calls">0</span><small style="font-size:0.95rem;color:var(--muted)">/<span id="st-day-limit">40</span> 日</small> · <span id="st-month-calls">0</span><small style="font-size:0.95rem;color:var(--muted)"> 月</small></div>
+        <div class="card__sub" id="st-304">304 零流量命中：0 次</div>
+      </div>
+    </div>
+
+    <!-- 伺服器快取與永久儲存診斷 -->
+    <section class="section-card">
+      <h2>📡 後端快取與儲存健康度診斷</h2>
+      <dl class="kv-list">
+        <dt>最後一次同步狀態</dt>
+        <dd id="kv-status">--</dd>
+        <dt>最後向 TDX 拉取時間</dt>
+        <dd id="kv-last-fetch">--</dd>
+        <dt>快取內全臺客運航班數</dt>
+        <dd id="kv-cached-count">--</dd>
+        <dt>配額帳本儲存路徑</dt>
+        <dd id="kv-datadir">--</dd>
+        <dt>重開機／重啟保存狀態</dt>
+        <dd id="kv-persistent">--</dd>
+      </dl>
+    </section>
+
+    <!-- 手動對齊 TDX 官方會員中心數字 -->
+    <section class="section-card">
+      <h2>🔧 對齊 TDX 會員中心帳單數據（手動校準）</h2>
+      <p style="font-size:0.88rem;color:var(--muted);">
+        系統已將配額帳本獨立儲存在永久目錄。若你想隨時與 TDX 官網後台顯示的累積數字手動對齊，可直接於下方修改儲存：
+      </p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="in-month-calls">本月累計呼叫次數</label>
+          <input type="number" id="in-month-calls" min="0" step="1" />
+        </div>
+        <div class="field">
+          <label for="in-day-calls">今日呼叫次數</label>
+          <input type="number" id="in-day-calls" min="0" step="1" />
+        </div>
+        <div class="field">
+          <label for="in-month-kb">本月累計傳輸量 (KB)</label>
+          <input type="number" id="in-month-kb" min="0" step="1" />
+        </div>
+        <div class="field">
+          <label for="in-month-points">本月累計消耗點數</label>
+          <input type="number" id="in-month-points" min="0" step="0.001" />
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:14px;">
+        <button class="btn btn--primary" id="btn-calibrate">💾 儲存校準數字至伺服器</button>
+        <span class="toast" id="cal-msg"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function fmtSec(s) {
+      if (s === null || s === undefined) return "--";
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return `${m} 分 ${sec} 秒`;
+    }
+
+    function renderStatus(info) {
+      const q = info.quota || {};
+      const isLive = Boolean(info.configured);
+      $("st-source").innerHTML = isLive
+        ? `<span class="badge badge--ok">● TDX 即時連線（VPS 快取已啟用）</span>`
+        : `<span class="badge badge--warn">● 實景模擬模式（尚未偵測到 .env 金鑰）</span>`;
+
+      $("st-strategy").textContent = info.strategy === "24h"
+        ? "排程：24h 標準（尖峰 12m / 離峰 15m / 深夜 45m）"
+        : "排程：eco 極省點（日間 30m / 離峰 45m / 深夜 180m）";
+
+      const ttlMin = Math.round((info.ttlSeconds || 1800) / 60);
+      $("st-ttl").textContent = `每 ${ttlMin} 分鐘`;
+      $("st-remain").textContent = info.cacheAgeSec !== null
+        ? `距離下次可更新：${fmtSec(info.remainSeconds)}（已快取 ${fmtSec(info.cacheAgeSec)}）`
+        : "尚未建立首次快取";
+
+      const pts = Number(q.monthPoints ?? (q.monthCalls || 0) * 0.001).toFixed(3);
+      $("st-points").textContent = pts;
+      const pct = Math.min(100, (Number(pts) / 3.0) * 100);
+      $("bar-points").style.width = `${pct}%`;
+
+      $("st-kb").textContent = `累計傳輸量：${(q.monthKB || 0).toLocaleString()} KB（最後單次：${q.lastSizeKB || 0} KB）`;
+      $("st-day-calls").textContent = q.dayCalls || 0;
+      $("st-day-limit").textContent = info.dailyLimit || 40;
+      $("st-month-calls").textContent = q.monthCalls || 0;
+      $("st-304").textContent = `304 零流量命中：${q.hits304 || 0} 次｜每月硬上限：${info.monthlyLimit || 2800} 次`;
+
+      $("kv-status").textContent = q.lastStatus || "--";
+      $("kv-last-fetch").textContent = q.lastFetch ? new Date(q.lastFetch).toLocaleString("zh-TW") : "尚未呼叫";
+      $("kv-cached-count").textContent = info.cachedCount ? `${info.cachedCount.toLocaleString()} 筆（全臺 17 座機場共用）` : "0 筆";
+      $("kv-datadir").textContent = info.dataDir || "--";
+      $("kv-persistent").innerHTML = info.isPersistent
+        ? `<span style="color:#6ee7b7">✔ 永久磁碟路徑（重開機／Apache 重啟不會歸零）</span>`
+        : `<span style="color:#fcd34d">⚠ 目前退回系統暫存目錄，建議於 VPS 執行 <code>chmod -R 777 api/data</code> 以永久保存在專案目錄內</span>`;
+
+      if (document.activeElement.tagName !== "INPUT") {
+        $("in-month-calls").value = q.monthCalls ?? 134;
+        $("in-day-calls").value = q.dayCalls ?? 0;
+        $("in-month-kb").value = q.monthKB ?? 12565;
+        $("in-month-points").value = Number(q.monthPoints ?? 0.171).toFixed(3);
+      }
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch("api/status.php", { cache: "no-store" });
+        const info = await res.json();
+        renderStatus(info);
+      } catch (e) {
+        $("kv-status").textContent = "無法連線至 api/status.php：" + e.message;
+      }
+    }
+
+    $("btn-reload").addEventListener("click", loadStatus);
+
+    $("btn-force-sync").addEventListener("click", async () => {
+      $("cal-msg").textContent = "正在向 TDX 同步全臺航班…";
+      try {
+        await fetch("api/fids.php?airport=TPE&force=1", { cache: "no-store" });
+        await loadStatus();
+        $("cal-msg").textContent = "✔ 同步完成！";
+      } catch (e) {
+        $("cal-msg").textContent = "同步失敗：" + e.message;
+      }
+    });
+
+    $("btn-calibrate").addEventListener("click", async () => {
+      $("cal-msg").textContent = "儲存中…";
+      try {
+        const res = await fetch("api/status.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "calibrate",
+            monthCalls: Number($("in-month-calls").value),
+            dayCalls: Number($("in-day-calls").value),
+            monthKB: Number($("in-month-kb").value),
+            monthPoints: Number($("in-month-points").value),
+          }),
+        });
+        const info = await res.json();
+        renderStatus(info);
+        $("cal-msg").textContent = "✔ 已成功寫入伺服器永久配額帳本！";
+      } catch (e) {
+        $("cal-msg").textContent = "儲存失敗：" + e.message;
+      }
+    });
+
+    loadStatus();
+    setInterval(loadStatus, 15000);
+  </script>
+</body>
+</html>

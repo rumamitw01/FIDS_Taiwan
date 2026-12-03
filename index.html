@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣機場 FIDS 看板｜Taiwan Airports Flight Information Displays</title>
+  <meta name="description" content="以台灣地圖為底、依實際地理位置拉出選擇全台 17 座機場的航班資訊顯示系統（FIDS）入口：桃園、松山、台中、高雄及離島各機場，出境、入境、行李轉盤與報到櫃檯。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto+Condensed:wght@400;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/hub.css?v=4" />
+</head>
+<body data-mode="map">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- 頂部精簡導覽列 -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>
+          <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M23.2 10.6c.7-.2 1.1.2.9.8-.3.7-1.1 1.4-2.2 1.7l-7.2 2.3-4 4.4-1.7.5 1.8-4-4.4 1.4-2.1 1.6-1.2.3 1-2.5-1.3-2.2 1.2-.4 2.4.8 4.4-1.4-4.6-3.5 1.7-.5 6.3 3 6.9-2.2c.8-.3 1.5-.2 2.2-.1z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <p class="topbar__eyebrow">TAIWAN AIRPORTS · FIDS</p>
+        <h1 class="topbar__title">台灣機場<span>航班資訊看板</span></h1>
+      </div>
+    </div>
+
+    <div class="topbar__controls">
+      <div class="filter-group" id="filter-group" role="group" aria-label="機場分類篩選">
+        <button class="pill is-active" data-filter="all">全部 <span>17</span></button>
+        <button class="pill" data-filter="intl">國際 <span>4</span></button>
+        <button class="pill" data-filter="domestic">本島 <span>5</span></button>
+        <button class="pill" data-filter="offshore">離島 <span>8</span></button>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="檢視切換">
+        <button class="mode-btn is-active" data-mode="map" title="台灣地圖互動選單">地圖模式</button>
+        <button class="mode-btn" data-mode="grid" title="完整卡片總覽">卡片列表</button>
+      </div>
+
+      <div class="topbar__clock" id="hub-clock" title="台灣標準時間 UTC+8">--:--:--</div>
+    </div>
+  </header>
+
+  <!-- 模式 A：台灣實景地理位置互動地圖主舞台 -->
+  <main class="map-stage" id="map-stage" aria-label="台灣機場地理位置互動地圖">
+    <div class="map-canvas" id="map-canvas">
+      <!-- SVG 底圖、經緯格線、縣市界線、17 條無交叉導引線與實景座標光點 -->
+      <svg class="map-svg" id="map-svg" viewBox="0 0 1600 1000" role="img" aria-label="臺灣及離島 17 座民航機場分佈圖"></svg>
+
+      <!-- 左上角空域羅盤與圖例資訊卡（平衡 9 左 / 8 右對稱視覺） -->
+      <aside class="map-legend" aria-label="地圖圖例">
+        <div class="map-legend__head">
+          <svg class="compass-svg" viewBox="0 0 44 44" aria-hidden="true">
+            <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(127,224,212,.35)" stroke-width="1.2"/>
+            <circle cx="22" cy="22" r="13" fill="none" stroke="rgba(127,224,212,.18)" stroke-width="1" stroke-dasharray="2 2"/>
+            <polygon points="22,5 25,21 22,18 19,21" fill="#ffd200"/>
+            <polygon points="22,39 25,23 22,26 19,23" fill="rgba(142,166,208,.55)"/>
+            <text x="22" y="13" text-anchor="middle" fill="#ffd200" font-size="0" font-weight="700">N</text>
+          </svg>
+          <div>
+            <div class="map-legend__title">全台 17 座民航機場</div>
+            <div class="map-legend__sub">依真實經緯度標註與拉出</div>
+          </div>
+        </div>
+        <div class="map-legend__keys">
+          <span class="leg-item"><i class="leg-dot leg-dot--intl"></i>國際機場（4）</span>
+          <span class="leg-item"><i class="leg-dot leg-dot--dom"></i>本島・離島（13）</span>
+        </div>
+        <div class="map-legend__tip" id="map-readout">滑鼠移至光點或卡片預覽座標，點擊開啟該機場專屬實景 FIDS 看板。</div>
+      </aside>
+
+      <!-- 17 張由真實位置拉出的選擇卡片（由 js/hub.js 依精準投影座標生成） -->
+      <div class="map-callouts" id="map-callouts"></div>
+    </div>
+
+    <!-- 窄螢幕／行動裝置快速選擇列 -->
+    <section class="mobile-list" id="mobile-list" aria-label="行動版機場清單"></section>
+  </main>
+
+  <!-- 模式 B：完整卡片總覽（保留原有直接連結網格） -->
+  <section class="grid-stage" id="grid-stage" hidden aria-label="機場卡片列表">
+    <div class="grid" id="airport-grid"></div>
+  </section>
+
+  <!-- 機場看板快速啟動浮動面板（點擊地圖光點或拉出卡片時開啟） -->
+  <div class="launcher-backdrop" id="launcher-backdrop" hidden></div>
+  <aside class="launcher" id="launcher" hidden role="dialog" aria-modal="true" aria-labelledby="launcher-title">
+    <div class="launcher__bar" id="launcher-bar"></div>
+    <button class="launcher__close" id="launcher-close" aria-label="關閉面板">✕</button>
+    <div class="launcher__body" id="launcher-body"></div>
+  </aside>
+
+  <footer class="foot">
+    <p>地形底圖取自內政部國土測繪中心縣市界線（含金門、馬祖、澎湖、綠島、蘭嶼）；支援 TDX 即時串接與實景模擬航班，看板內按 <kbd>L</kbd> 鍵可切換「機場原貌／雙螢幕／單語」模式。</p>
+  </footer>
+
+  <script src="js/data-common.js?v=10"></script>
+  <script src="js/taiwan-map.js?v=1"></script>
+  <script src="js/hub.js?v=10"></script>
+</body>
+</html>

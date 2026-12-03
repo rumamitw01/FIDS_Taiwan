@@ -1,0 +1,1710 @@
+/* ==========================================================
+ * 台灣 16 座機場專屬實景 FIDS 看板樣式表（不含桃機 TPE 原版）
+ * 依據各航空站實拍照片還原配色、版型、標頭、欄位、時鐘與跑馬燈
+ * ========================================================== */
+
+.screens[hidden],
+.bilingual-stage[hidden] {
+  display: none !important;
+}
+
+.fids[data-layout="bilingual"] {
+  --bu: min(0.95vw, 1.65vh);
+  padding: calc(var(--bu) * 0.45);
+  background: #06070a;
+}
+
+.bilingual-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================
+ * 共用單螢幕基礎骨架 (.bi-screen)
+ * ========================================================== */
+.bi-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #141517;
+  border: calc(var(--bu) * 0.35) solid #111315;
+  border-radius: calc(var(--bu) * 0.35);
+  box-shadow: 0 0 calc(var(--bu) * 2) rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  position: relative;
+}
+
+.bi-body-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 通用標題列 ---------- */
+.bi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--bu) * 0.65) calc(var(--bu) * 1.35);
+  gap: calc(var(--bu) * 0.9);
+  flex-shrink: 0;
+}
+
+.bi-header__title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.85);
+  min-width: 0;
+}
+
+.bi-header__title h1 {
+  font-size: calc(var(--bu) * 2.15);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bi-header__title h1 span {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 0.86em;
+  margin-left: 0.35em;
+  letter-spacing: 0.01em;
+}
+
+.bi-header__plane {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--bu) * 2.8);
+  height: calc(var(--bu) * 2.15);
+  flex-shrink: 0;
+}
+
+.bi-header__plane svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bi-header__right {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.9);
+  flex-shrink: 0;
+}
+
+.bi-source-pill {
+  font-size: calc(var(--bu) * 0.72);
+  padding: calc(var(--bu) * 0.2) calc(var(--bu) * 0.58);
+}
+
+.bi-source-pill::before {
+  width: calc(var(--bu) * 0.42);
+  height: calc(var(--bu) * 0.42);
+}
+
+.bi-page {
+  font-family: var(--font-en);
+  font-size: calc(var(--bu) * 1.25);
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.bi-clock {
+  font-family: var(--font-en);
+  font-size: calc(var(--bu) * 2.15);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  cursor: default;
+}
+
+/* ---------- 通用表格骨架 ---------- */
+.bi-table {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bi-thead,
+.bi-row {
+  display: grid;
+  grid-template-columns: var(--bi-cols);
+  align-items: stretch;
+}
+
+.bi-thead {
+  flex-shrink: 0;
+  background: #6a5d43;
+  color: #f4f2ec;
+}
+
+.bi-th {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.4);
+  padding: calc(var(--bu) * 0.42) calc(var(--bu) * 0.65);
+  line-height: 1.18;
+}
+
+.bi-th.center {
+  justify-content: center;
+  text-align: center;
+}
+
+.bi-th__lbl {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bi-th__zh {
+  font-size: calc(var(--bu) * 1.08);
+  font-weight: 800;
+}
+
+.bi-th__en {
+  font-family: var(--font-en);
+  font-size: calc(var(--bu) * 0.88);
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.bi-th__ico {
+  width: calc(var(--bu) * 2.1);
+  height: calc(var(--bu) * 2.1);
+  flex-shrink: 0;
+}
+
+.bi-th__ico svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bi-tbody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(var(--bi-rows, 8), 1fr);
+  overflow: hidden;
+  background: #141517;
+}
+
+.bi-row {
+  font-size: calc(var(--bu) * 1.48);
+  font-weight: 700;
+  color: #ffffff;
+  min-height: 0;
+}
+
+.bi-row--odd  { background: #141517; }
+.bi-row--even { background: #26282c; }
+
+.bi-cell {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--bu) * 0.16) calc(var(--bu) * 0.65);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bi-cell.center {
+  justify-content: center;
+  text-align: center;
+}
+
+.bi-c-flight,
+.bi-c-time,
+.bi-c-est,
+.bi-c-gate,
+.bi-c-counter {
+  font-family: var(--font-en);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.bi-c-est.is-delayed {
+  color: #ffd54f;
+}
+
+.bi-c-city {
+  gap: calc(var(--bu) * 0.42);
+}
+
+.bi-city-zh {
+  font-weight: 800;
+}
+
+.bi-city-en {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 0.88em;
+  opacity: 0.95;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bi-city-iata {
+  font-family: var(--font-en);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.bi-city-iata--sp {
+  margin-left: 0.15em;
+}
+
+.bi-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+  text-align: center;
+}
+
+.bi-stack .bi-city-en,
+.bi-stack .bi-st-en {
+  font-size: 0.7em;
+  opacity: 0.9;
+}
+
+/* ---------- 航空公司圓角橫幅 / 標誌樣式 ---------- */
+.bi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.45);
+  width: 100%;
+  height: 76%;
+  max-height: calc(var(--bu) * 2.85);
+  padding: calc(var(--bu) * 0.14) calc(var(--bu) * 0.55);
+  background: #f6f7f9;
+  border-radius: calc(var(--bu) * 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  position: relative;
+}
+
+.bi-pill--banner {
+  border-radius: 2px;
+  height: 80%;
+}
+
+.bi-pill--wide {
+  border-radius: 2px;
+  height: 76%;
+  padding-right: calc(var(--bu) * 0.9);
+}
+
+.bi-pill__bar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--bu) * 0.48);
+  transform: skewX(-16deg) translateX(25%);
+  opacity: 0.92;
+}
+
+.bi-pill__ico {
+  width: calc(var(--bu) * 1.9);
+  height: calc(var(--bu) * 1.55);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bi-pill__ico img,
+.bi-pill__ico svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.bi-pill__names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.08;
+}
+
+.bi-pill__zh {
+  font-size: calc(var(--bu) * 0.98);
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bi-pill__en {
+  font-family: var(--font-en);
+  font-size: calc(var(--bu) * 0.66);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bi-al-text {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.bi-al-iconzh {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.45);
+}
+
+.bi-al-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--bu) * 1.85);
+  height: calc(var(--bu) * 1.55);
+  padding: 2px;
+  background: #ffffff;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.bi-al-sq img,
+.bi-al-sq svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- 通用狀態膠囊 ---------- */
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96%;
+  padding: calc(var(--bu) * 0.24) calc(var(--bu) * 0.55);
+  border-radius: calc(var(--bu) * 0.34);
+  font-size: 0.88em;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.st-pill--red       { background: #e83834; }
+.st-pill--vermilion { background: #d93826; }
+.st-pill--green     { background: #2e9e44; }
+.st-pill--teal      { background: #1e8a84; }
+.st-pill--blue      { background: #2d6ce8; }
+.st-pill--amber     { background: #d97706; }
+.st-pill--slate     { background: #4b5262; color: #e5e7eb; }
+.st-pill--rmq-green { background: #09d610; color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.st-pill--rmq-blue  { background: #5560ff; color: #ffffff; }
+.st-pill--rmq-red   { background: #f22638; color: #ffffff; }
+.st-pill--tnn-green { background: #1ea855; color: #ffffff; }
+
+.st-plain {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ---------- 通用底部跑馬燈 ---------- */
+.bi-marquee {
+  flex-shrink: 0;
+  height: calc(var(--bu) * 2.55);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #282b36;
+  border-top: 1px solid #4a4e5a;
+  color: #ffffff;
+  font-size: calc(var(--bu) * 1.18);
+  font-weight: 700;
+}
+
+.bi-marquee__track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: calc(var(--bu) * 10);
+  padding-left: calc(var(--bu) * 1.4);
+  animation: bi-scroll 28s linear infinite;
+}
+
+@keyframes bi-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.bi-bezel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--bu) * 0.16) calc(var(--bu) * 0.85);
+  background: #0d0e11;
+  color: #6d7480;
+  font-size: calc(var(--bu) * 0.65);
+  letter-spacing: 0.08em;
+}
+
+.bi-empty {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--bu) * 0.6);
+  color: #9ba8bd;
+  font-size: calc(var(--bu) * 1.65);
+  font-weight: 700;
+}
+
+/* ==========================================================
+ * 2. 臺北松山國際機場 TSA（鎧應 Cayin 橘／青雙色看板）
+ * ========================================================== */
+.fids[data-theme="tsa"] .bi-header--cayin {
+  background: linear-gradient(90deg, #e59535 0%, #de8a2a 55%, #d67e20 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="tsa"][data-view="arr"] .bi-header--cayin,
+.fids[data-theme="tsa"][data-view="belt"] .bi-header--cayin {
+  background: linear-gradient(90deg, #2a928c 0%, #228884 55%, #1a7e7b 100%);
+}
+
+.fids[data-theme="tsa"] .bi-thead {
+  background: #6a5d43;
+  color: #f4f2ec;
+}
+
+.fids[data-theme="tsa"][data-view="arr"] .bi-thead,
+.fids[data-theme="tsa"][data-view="belt"] .bi-thead {
+  background: #55615f;
+}
+
+.fids[data-theme="tsa"] .bi-row--odd  { background: #141517; }
+.fids[data-theme="tsa"] .bi-row--even { background: #26282c; }
+
+/* ==========================================================
+ * 3. 高雄國際機場 KHH（綠／藍圓拱頂條＋KHH翼徽＋無冒號時間）
+ * ========================================================== */
+.fids[data-theme="khh"] .bi-screen {
+  background: #20242b;
+  border-color: #101216;
+}
+
+.fids[data-theme="khh"] .bi-header--khh {
+  background: #20242b;
+  padding: 0 calc(var(--bu) * 1.15);
+  height: calc(var(--bu) * 4.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.fids[data-theme="khh"] .bi-header__left {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.7);
+  z-index: 2;
+}
+
+.fids[data-theme="khh"] .bi-clock {
+  font-size: calc(var(--bu) * 2.25);
+  color: #ffffff;
+}
+
+.khh-arch {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 58%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--bu) * 0.8);
+  background: linear-gradient(180deg, #1ca308 0%, #148102 72%, #0e6601 100%);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  padding-bottom: calc(var(--bu) * 0.25);
+}
+
+.khh-arch__title {
+  font-size: calc(var(--bu) * 2.15);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.khh-arch__title span {
+  font-family: var(--font-en);
+  font-weight: 800;
+  margin-left: 0.25em;
+}
+
+.khh-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+  z-index: 2;
+}
+
+.khh-brand__wing {
+  width: calc(var(--bu) * 4.8);
+  height: calc(var(--bu) * 2.2);
+}
+
+.khh-brand__text {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 900;
+  font-size: calc(var(--bu) * 1.15);
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  margin-top: calc(var(--bu) * -0.25);
+}
+
+.fids[data-theme="khh"] .bi-thead {
+  background: #373e44;
+  border-top: 1px solid #555e67;
+  border-bottom: 1px solid #555e67;
+  color: #ffffff;
+}
+
+.fids[data-theme="khh"] .bi-row {
+  font-size: calc(var(--bu) * 1.38);
+  border-bottom: 1px solid #2b2e35;
+}
+
+.fids[data-theme="khh"] .bi-row--odd  { background: #626876; }
+.fids[data-theme="khh"] .bi-row--even { background: #4a4d56; }
+
+.fids[data-theme="khh"] .bi-c-city {
+  color: #f2de96;
+  gap: 0;
+}
+
+.khh-gate-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--bu) * 2.25);
+  height: calc(var(--bu) * 2.0);
+  padding: 0 calc(var(--bu) * 0.35);
+  background: #288836;
+  color: #ffffff;
+  font-weight: 900;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.khh-st { font-weight: 800; }
+.khh-st--mint  { color: #6ce07a; }
+.khh-st--lime  { color: #76e028; }
+.khh-st--rose  { color: #f79aa8; }
+.khh-st--cyan  { color: #6ad2f5; }
+.khh-st--bad   { color: #ff4a4a; }
+.khh-st--white { color: #f0f2f5; }
+.khh-st--dim   { color: #cfd5df; }
+
+.khh-island {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--bu) * 1.75);
+  height: calc(var(--bu) * 1.65);
+  margin-left: calc(var(--bu) * 0.55);
+  margin-right: calc(var(--bu) * 0.25);
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 900;
+  color: #ffffff;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.khh-island--a { background: #d0a427; }
+.khh-island--b { background: #4ea2d6; }
+.khh-island--c { background: #8cc63f; }
+.khh-island--d { background: #d47e52; }
+
+.khh-range {
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 0.92em;
+}
+
+/* 高雄入境／轉盤切換為深靛藍＋皇家藍拱門 */
+.fids[data-theme="khh"][data-view="arr"] .bi-header--khh,
+.fids[data-theme="khh"][data-view="belt"] .bi-header--khh {
+  background: #101218;
+}
+
+.fids[data-theme="khh"][data-view="arr"] .khh-arch,
+.fids[data-theme="khh"][data-view="belt"] .khh-arch {
+  background: linear-gradient(180deg, #0a52f0 0%, #003dd2 72%, #002ca0 100%);
+}
+
+.fids[data-theme="khh"][data-view="arr"] .bi-thead,
+.fids[data-theme="khh"][data-view="belt"] .bi-thead {
+  background: #111018;
+  border-color: #2f2e42;
+}
+
+.fids[data-theme="khh"][data-view="arr"] .bi-row--odd,
+.fids[data-theme="khh"][data-view="belt"] .bi-row--odd  { background: #2d2c3e; }
+
+.fids[data-theme="khh"][data-view="arr"] .bi-row--even,
+.fids[data-theme="khh"][data-view="belt"] .bi-row--even { background: #1a1823; }
+
+.fids[data-theme="khh"][data-view="arr"] .bi-c-city,
+.fids[data-theme="khh"][data-view="belt"] .bi-c-city {
+  color: #f0ede2;
+}
+
+.fids[data-theme="khh"][data-view="arr"] .khh-gate-sq,
+.fids[data-theme="khh"][data-view="belt"] .khh-gate-sq {
+  background: #0e4ac8;
+}
+
+/* ==========================================================
+ * 4. 臺中國際機場 RMQ（國際電光紫 #9B35FE / 國內金絲雀黃 #F8EC00）
+ * ========================================================== */
+.fids[data-theme="rmq"] .bi-header--cayin {
+  background: linear-gradient(90deg, #9f3aff 0%, #9b35fe 55%, #8f26f2 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="rmq"] .bi-thead {
+  background: #7e9ee0;
+  color: #ffffff;
+}
+
+.fids[data-theme="rmq"] .bi-row--odd  { background: #181c32; }
+.fids[data-theme="rmq"] .bi-row--even { background: #252a44; }
+
+.fids[data-theme="rmq"] .bi-marquee {
+  background: #31589e;
+  border-top: 1px solid #5a7ec2;
+}
+
+/* 臺中切換至國內航廈 D 時自動變身為金絲雀黃頂條＋深炭文字 */
+.fids[data-theme="rmq"][data-terminal="D"] .bi-header--cayin {
+  background: linear-gradient(90deg, #fff01c 0%, #f8ec00 60%, #eede00 100%);
+  color: #1e2018;
+}
+
+.fids[data-theme="rmq"][data-terminal="D"] .bi-header--cayin .bi-source-pill {
+  background: rgba(30, 32, 24, 0.85);
+  color: #f8fafc;
+}
+
+.fids[data-theme="rmq"][data-terminal="D"] .bi-thead {
+  background: #8c8ae8;
+  color: #ffffff;
+}
+
+.fids[data-theme="rmq"][data-terminal="D"] .bi-marquee {
+  background: #2d3158;
+  border-top-color: #4e5382;
+}
+
+/* ==========================================================
+ * 5. 花蓮機場 HUN（原民磚紅圖示表頭 8 拼牆＋5 座世界指針鐘）
+ * ========================================================== */
+.fids[data-theme="hun"] {
+  background: linear-gradient(135deg, #1b362d 0%, #0e201a 48%, #214034 100%);
+  padding: calc(var(--bu) * 0.75);
+}
+
+.fids[data-theme="hun"] .bi-screen {
+  border: calc(var(--bu) * 0.25) solid #384e45;
+  background: #22252a;
+}
+
+.fids[data-theme="hun"] .bi-header--hun {
+  background: linear-gradient(180deg, #642118 0%, #4d1912 100%);
+  color: #fff6f2;
+  padding: calc(var(--bu) * 0.48) calc(var(--bu) * 1.2);
+  border-bottom: 1px solid rgba(255, 210, 190, 0.2);
+}
+
+.fids[data-theme="hun"] .bi-header--hun h1 {
+  font-size: calc(var(--bu) * 1.65);
+}
+
+.fids[data-theme="hun"] .bi-thead {
+  background: linear-gradient(180deg, #87372a 0%, #6d281e 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #16181c;
+}
+
+.fids[data-theme="hun"] .bi-th {
+  padding: calc(var(--bu) * 0.65) calc(var(--bu) * 0.45);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.fids[data-theme="hun"] .bi-th:last-child {
+  border-right: 0;
+}
+
+.fids[data-theme="hun"] .bi-row {
+  font-size: calc(var(--bu) * 1.62);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fids[data-theme="hun"] .bi-row--odd  { background: #3b3f47; }
+.fids[data-theme="hun"] .bi-row--even { background: #262930; }
+
+.fids[data-theme="hun"] .bi-cell {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fids[data-theme="hun"] .bi-cell:last-child {
+  border-right: 0;
+}
+
+.hun-clocks {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: calc(var(--bu) * 0.55) calc(var(--bu) * 1.5);
+  background: linear-gradient(180deg, #1b1e23 0%, #111317 100%);
+  border-top: 2px solid #3c424b;
+}
+
+.hun-clock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bu) * 0.25);
+}
+
+.hun-clock-label {
+  font-size: calc(var(--bu) * 0.85);
+  font-weight: 800;
+  color: #f3f4f6;
+  letter-spacing: 0.04em;
+}
+
+.hun-clock-label span {
+  font-family: var(--font-en);
+  margin-left: 0.25em;
+  color: #cbd5e1;
+}
+
+.hun-analog {
+  width: calc(var(--bu) * 4.5);
+  height: calc(var(--bu) * 4.5);
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.65));
+}
+
+.hun-analog__face {
+  fill: #f6f7f9;
+  stroke: #b6bec9;
+  stroke-width: 3.5;
+}
+
+.hun-analog__tick {
+  stroke: #4b5563;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.hun-analog__tick.is-major {
+  stroke: #111827;
+  stroke-width: 2.6;
+}
+
+.hun-analog__hand {
+  stroke-linecap: round;
+}
+
+.hun-analog__hand.is-hour {
+  stroke: #111827;
+  stroke-width: 4;
+}
+
+.hun-analog__hand.is-min {
+  stroke: #1f2937;
+  stroke-width: 2.8;
+}
+
+.hun-analog__hand.is-sec {
+  stroke: #dc2626;
+  stroke-width: 1.4;
+}
+
+.hun-analog__pin {
+  fill: #dc2626;
+}
+
+/* ==========================================================
+ * 6. 臺東豐年機場 TTT（2026 細間距霧黑 LED＋明體字型）
+ * ========================================================== */
+.fids[data-theme="ttt"] .bi-screen {
+  background: #1a1c20;
+  border-color: #0e1014;
+}
+
+.fids[data-theme="ttt"] .bi-header--caa {
+  background: linear-gradient(180deg, #27559e 0%, #1f4582 100%);
+  color: #f7f4eb;
+  border-bottom: 1px solid #3c69b5;
+}
+
+.fids[data-theme="ttt"] .bi-clock {
+  color: #ffe26a;
+  letter-spacing: 0.08em;
+}
+
+.fids[data-theme="ttt"] .bi-thead {
+  background: #23272e;
+  color: #b4bcc8;
+  border-bottom: 1px solid #353b45;
+}
+
+.fids[data-theme="ttt"] .bi-tbody {
+  background: #1a1c20;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+.fids[data-theme="ttt"] .bi-row--odd  { background: rgba(255, 255, 255, 0.025); }
+.fids[data-theme="ttt"] .bi-row--even { background: transparent; }
+
+.fids[data-theme="ttt"] .bi-c-flight {
+  font-size: 1.04em;
+  color: #ffffff;
+}
+
+.fids[data-theme="ttt"] .is-serif,
+.fids[data-theme="ttt"] .ttt-st {
+  font-family: "Noto Serif TC", "PMingLiU", Georgia, serif;
+}
+
+.ttt-st {
+  font-weight: 700;
+  color: #f4f1e8;
+}
+
+.ttt-st small {
+  font-family: "Times New Roman", "Noto Serif TC", serif;
+  font-size: 0.62em;
+  letter-spacing: 0.05em;
+  margin-left: 0.35em;
+  opacity: 0.9;
+}
+
+.ttt-st--active {
+  color: #ffffff;
+  border-bottom: 3px solid #ef4444;
+  padding-bottom: 2px;
+}
+
+.ttt-st--warn { color: #fcd34d; }
+.ttt-st--bad  { color: #f87171; }
+.ttt-st--go   { color: #6ee7b7; }
+.ttt-st--dim  { color: #9ca3af; }
+
+.fids[data-theme="ttt"] .bi-marquee {
+  background: #14171c;
+  border-top: 1px solid #2b3240;
+  font-family: "Noto Serif TC", "PMingLiU", serif;
+  color: #eae6dc;
+}
+
+/* ==========================================================
+ * 7. 臺南機場 TNN（電光紫頂條＋冷灰藍欄位列＋翡翠綠離站膠囊）
+ * ========================================================== */
+.fids[data-theme="tnn"] .bi-header--cayin {
+  background: linear-gradient(90deg, #882cf5 0%, #7b22e8 55%, #651bc8 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="tnn"] .bi-thead {
+  background: #6e7f9e;
+  color: #ffffff;
+}
+
+.fids[data-theme="tnn"] .bi-row--odd  { background: #1c1e24; }
+.fids[data-theme="tnn"] .bi-row--even { background: #292c35; }
+
+.fids[data-theme="tnn"] .bi-marquee {
+  background: #232734;
+  border-top: 1px solid #48526e;
+}
+
+/* ==========================================================
+ * 民航局深藍系列共用（CYI / LZN / MFK / CMJ / KYD / GNI / WOT）
+ * ========================================================== */
+.bi-plane-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--bu) * 2.75);
+  height: calc(var(--bu) * 2.1);
+  padding: calc(var(--bu) * 0.22);
+  background: #ffffff;
+  color: #0e266d;
+  border-radius: calc(var(--bu) * 0.25);
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.bi-plane-box svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bi-station-tag {
+  font-size: calc(var(--bu) * 1.45);
+  font-weight: 900;
+  color: #e6f5b0;
+  letter-spacing: 0.08em;
+  padding: calc(var(--bu) * 0.14) calc(var(--bu) * 0.55);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.caa-st {
+  font-weight: 800;
+  color: #f3f6ff;
+}
+
+.caa-st small {
+  font-family: var(--font-en);
+  font-size: 0.72em;
+  font-weight: 700;
+  margin-left: 0.3em;
+  letter-spacing: 0.03em;
+  opacity: 0.92;
+}
+
+.caa-st--go   { color: #4ade80; }
+.caa-st--cyan { color: #7dd3fc; }
+.caa-st--warn { color: #fde047; }
+.caa-st--bad  { color: #f87171; }
+.caa-st--dim  { color: #94a3b8; }
+
+/* ==========================================================
+ * 8. 嘉義水上機場 CYI（民航局藍光漸層＋明體跑馬燈＋下方紅字7段鐘）
+ * ========================================================== */
+.fids[data-theme="cyi"] .bi-header--caa {
+  background: linear-gradient(90deg, #092184 0%, #1746d4 52%, #0a248e 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(130, 175, 255, 0.35);
+}
+
+.fids[data-theme="cyi"] .bi-thead {
+  background: #0d111a;
+  color: #f4f7ff;
+  border-bottom: 1px solid #263148;
+}
+
+.fids[data-theme="cyi"] .bi-tbody {
+  background: linear-gradient(180deg, #1b202b 0%, #0d1017 100%);
+}
+
+.fids[data-theme="cyi"] .bi-row--odd  { background: rgba(74, 83, 102, 0.55); }
+.fids[data-theme="cyi"] .bi-row--even { background: rgba(24, 29, 40, 0.65); }
+
+.bi-marquee--caa-serif {
+  background: linear-gradient(180deg, #1236b8 0%, #245bf0 52%, #0c2792 100%);
+  border-top: 1px solid rgba(155, 200, 255, 0.45);
+  font-family: "Noto Serif TC", "PMingLiU", serif;
+  font-size: calc(var(--bu) * 1.48);
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.ext-led-clock-wrap {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--bu) * 0.45) 0 calc(var(--bu) * 0.25);
+  background: #0b0d12;
+  border-top: 2px solid #242a36;
+}
+
+.ext-led-clock {
+  padding: calc(var(--bu) * 0.28) calc(var(--bu) * 1.8);
+  background: #140505;
+  border: 2px solid #2d2626;
+  border-radius: 4px;
+  font-family: "Roboto Mono", Consolas, monospace;
+  font-size: calc(var(--bu) * 2.65);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ff2520;
+  text-shadow: 0 0 10px rgba(255, 35, 25, 0.85), 0 0 22px rgba(255, 35, 25, 0.45);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.85);
+  cursor: default;
+}
+
+/* ==========================================================
+ * 9. 澎湖機場 MZG（12 拼電光藍／純黑高對比 LED 牆）
+ * ========================================================== */
+.fids[data-theme="mzg"] .bi-screen {
+  background: #0a0c12;
+  border-color: #050608;
+}
+
+.fids[data-theme="mzg"] .bi-header--mzg {
+  background: #0d1018;
+  color: #f3f7ff;
+  border-bottom: 1px solid #223572;
+  padding: calc(var(--bu) * 0.48) calc(var(--bu) * 1.1);
+}
+
+.fids[data-theme="mzg"] .bi-header--mzg h1 {
+  font-size: calc(var(--bu) * 1.65);
+}
+
+.fids[data-theme="mzg"] .bi-thead {
+  background: #090b10;
+  color: #e6ecfa;
+  border-bottom: 2px solid #2744c4;
+}
+
+.fids[data-theme="mzg"] .bi-tbody {
+  background: #0b0d14;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+.fids[data-theme="mzg"] .bi-row {
+  font-size: calc(var(--bu) * 1.56);
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.55);
+}
+
+.fids[data-theme="mzg"] .bi-row--odd  { background: #1e35b8; }
+.fids[data-theme="mzg"] .bi-row--even { background: #0c0e16; }
+
+/* 澎湖實拍按航空公司分色：立榮B7 青綠螢光 / 華信AE 暖香檳金 / 德安DA 橘黃 */
+.fids[data-theme="mzg"] .bi-row--al-b7 .bi-c-airline,
+.fids[data-theme="mzg"] .bi-row--al-b7 .bi-c-flight,
+.fids[data-theme="mzg"] .bi-row--al-b7 .bi-c-city,
+.fids[data-theme="mzg"] .bi-row--al-b7 .bi-c-time,
+.fids[data-theme="mzg"] .bi-row--al-b7 .bi-c-est {
+  color: #36ebb0;
+}
+
+.fids[data-theme="mzg"] .bi-row--al-ae .bi-c-airline,
+.fids[data-theme="mzg"] .bi-row--al-ae .bi-c-flight,
+.fids[data-theme="mzg"] .bi-row--al-ae .bi-c-city,
+.fids[data-theme="mzg"] .bi-row--al-ae .bi-c-time,
+.fids[data-theme="mzg"] .bi-row--al-ae .bi-c-est {
+  color: #f3d274;
+}
+
+.fids[data-theme="mzg"] .bi-row--al-da .bi-c-airline,
+.fids[data-theme="mzg"] .bi-row--al-da .bi-c-flight,
+.fids[data-theme="mzg"] .bi-row--al-da .bi-c-city,
+.fids[data-theme="mzg"] .bi-row--al-da .bi-c-time,
+.fids[data-theme="mzg"] .bi-row--al-da .bi-c-est {
+  color: #ffab52;
+}
+
+.fids[data-theme="mzg"] .bi-c-city { gap: 0; }
+
+.bi-al-led { font-weight: 900; letter-spacing: 0.03em; }
+.mzg-st { font-weight: 800; }
+.mzg-st--go   { color: #42eb64; text-shadow: 0 0 8px rgba(66, 235, 100, 0.45); }
+.mzg-st--warn { color: #fae04b; text-shadow: 0 0 8px rgba(250, 224, 75, 0.45); }
+.mzg-st--cyan { color: #52dcff; text-shadow: 0 0 8px rgba(82, 220, 255, 0.45); }
+.mzg-st--bad  { color: #ff4a4a; text-shadow: 0 0 8px rgba(255, 74, 74, 0.55); }
+
+.bi-marquee--mzg-led {
+  background: #0a0c12;
+  border-top: 2px solid #2b47c8;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================
+ * 10. 金門尚義機場 KNH（天藍外框＋左側風獅爺側欄＋白底登機門方塊）
+ * ========================================================== */
+.fids[data-theme="knh"] .bi-screen--knh {
+  background: linear-gradient(135deg, #9ce5fc 0%, #70cdf2 52%, #a2e8fd 100%);
+  border: calc(var(--bu) * 0.35) solid #11151d;
+  padding: calc(var(--bu) * 0.45);
+}
+
+.knh-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 21% 79%;
+  gap: calc(var(--bu) * 0.55);
+}
+
+.knh-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--bu) * 0.65) calc(var(--bu) * 0.55);
+  background: linear-gradient(180deg, #b8eeff 0%, #8cdaf8 100%);
+  border-radius: calc(var(--bu) * 0.35);
+  color: #0b3c5d;
+  text-align: center;
+}
+
+.knh-sidebar__title {
+  font-size: calc(var(--bu) * 1.48);
+  font-weight: 900;
+  color: #e65c00;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.knh-sidebar__sub {
+  font-family: var(--font-en);
+  font-size: calc(var(--bu) * 0.68);
+  font-weight: 800;
+  color: #0d4b75;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+.knh-mascots {
+  width: 100%;
+  max-height: calc(var(--bu) * 7.8);
+}
+
+.knh-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--bu) * 0.45);
+  padding: calc(var(--bu) * 0.65) calc(var(--bu) * 0.5);
+  background: #141822;
+  border-radius: calc(var(--bu) * 0.35);
+  border: 2px solid #29466a;
+  color: #e2e8f0;
+}
+
+.knh-info-card__clock {
+  font-family: "Roboto Mono", Consolas, monospace;
+  font-size: calc(var(--bu) * 2.35);
+  font-weight: 700;
+  color: #ff2c24;
+  text-shadow: 0 0 10px rgba(255, 44, 36, 0.8);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: default;
+}
+
+.knh-info-card__row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(var(--bu) * 0.78);
+  padding-top: calc(var(--bu) * 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.knh-info-card__row strong {
+  color: #4ade80;
+}
+
+.knh-sidebar__foot {
+  text-align: left;
+  padding: calc(var(--bu) * 0.45);
+  background: rgba(255, 255, 255, 0.52);
+  border-radius: calc(var(--bu) * 0.3);
+}
+
+.knh-sidebar__tag {
+  font-size: calc(var(--bu) * 0.92);
+  font-weight: 900;
+  color: #0b4a78;
+}
+
+.knh-sidebar__tip {
+  font-size: calc(var(--bu) * 0.74);
+  line-height: 1.4;
+  color: #164e63;
+  margin-top: 2px;
+}
+
+.knh-main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fids[data-theme="knh"] .bi-thead {
+  background: linear-gradient(180deg, #9ae3fb 0%, #78d0f2 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(8, 55, 92, 0.45);
+}
+
+.fids[data-theme="knh"] .bi-th__zh {
+  font-size: calc(var(--bu) * 1.18);
+}
+
+.fids[data-theme="knh"] .bi-row {
+  font-size: calc(var(--bu) * 1.42);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.fids[data-theme="knh"] .bi-row--odd  { background: #2a394c; }
+.fids[data-theme="knh"] .bi-row--even { background: #626973; }
+
+.bi-al-icao {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--bu) * 0.38);
+}
+
+.bi-al-icao__zh {
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.bi-al-icao__code {
+  font-family: var(--font-en);
+  font-weight: 800;
+  color: #e6f0ff;
+}
+
+.fids[data-theme="knh"] .bi-c-city {
+  color: #f5d28b;
+  gap: calc(var(--bu) * 0.35);
+}
+
+.knh-gate-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--bu) * 2.25);
+  height: calc(var(--bu) * 2.15);
+  padding: 0 calc(var(--bu) * 0.25);
+  background: #ffffff;
+  color: #162233;
+  font-weight: 900;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.knh-st--bad   { color: #ff2e2e; font-weight: 900; line-height: 1.05; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+.knh-st--warn  { color: #ff473a; font-weight: 900; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+.knh-st--go    { color: #48f078; font-weight: 900; }
+.knh-st--cyan  { color: #7be2ff; font-weight: 900; }
+.knh-st--white { color: #ffffff; font-weight: 900; }
+.knh-st--dim   { color: #cbd5e1; font-weight: 800; }
+
+.knh-bottom-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--bu) * 0.28) calc(var(--bu) * 0.9);
+  color: #0b4a78;
+  font-size: calc(var(--bu) * 0.85);
+  font-weight: 800;
+}
+
+.knh-bottom-bar__wm {
+  font-size: calc(var(--bu) * 1.15);
+  color: #ffffff;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 3px rgba(10, 60, 100, 0.5);
+}
+
+/* ==========================================================
+ * 11. 馬祖南竿機場 LZN（新裝修木紋框＋深靛藍＋橘黃補位色帶）
+ * ========================================================== */
+.fids[data-theme="lzn"] {
+  background: linear-gradient(135deg, #6e5034 0%, #4d3520 50%, #7e5d3e 100%);
+  padding: calc(var(--bu) * 0.65);
+}
+
+.fids[data-theme="lzn"] .bi-screen {
+  background: #141936;
+  border-color: #2c2015;
+}
+
+.fids[data-theme="lzn"] .bi-header--caa {
+  background: linear-gradient(90deg, #1b3ab0 0%, #264fd8 55%, #183296 100%);
+  color: #ffffff;
+  border-bottom: calc(var(--bu) * 0.26) solid #f5a623;
+}
+
+.fids[data-theme="lzn"] .bi-thead {
+  background: #232c5c;
+  color: #f4f7ff;
+  border-bottom: 1px solid #3c4b94;
+}
+
+.fids[data-theme="lzn"] .bi-row--odd  { background: #1e264f; }
+.fids[data-theme="lzn"] .bi-row--even { background: #131835; }
+
+.fids[data-theme="lzn"] .bi-marquee {
+  background: #1a2147;
+  border-top: 2px solid #f5a623;
+}
+
+/* ==========================================================
+ * 12. 馬祖北竿機場 MFK（民航局深寶藍頂條「北竿」＋底部秒鐘列）
+ * ========================================================== */
+.fids[data-theme="mfk"] .bi-header--caa {
+  background: linear-gradient(90deg, #0b2488 0%, #1540c8 55%, #091d6e 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="mfk"] .bi-thead {
+  background: #101420;
+  color: #eef3ff;
+  border-bottom: 1px solid #2a344c;
+}
+
+.fids[data-theme="mfk"] .bi-row--odd  { background: #2a2f3a; }
+.fids[data-theme="mfk"] .bi-row--even { background: #13161e; }
+
+.bi-caa-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--bu) * 0.35) calc(var(--bu) * 1.2);
+  background: linear-gradient(90deg, #091d6e 0%, #1640c6 60%, #091d6e 100%);
+  color: #e8f0ff;
+}
+
+.bi-caa-foot__note {
+  font-size: calc(var(--bu) * 0.95);
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.bi-clock--foot {
+  font-family: "Roboto Mono", Consolas, monospace;
+  font-size: calc(var(--bu) * 1.38);
+  color: #ffffff;
+}
+
+/* ==========================================================
+ * 13. 七美機場 CMJ（上下到離站合屏＋電光藍漸層＋亮綠秒數鐘）
+ * ========================================================== */
+.fids[data-theme="cmj"] .bi-screen--split {
+  background: #0d1024;
+  gap: calc(var(--bu) * 0.35);
+}
+
+.bi-split-half {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fids[data-theme="cmj"] .bi-header--caa {
+  background: linear-gradient(90deg, #0e32eb 0%, #092099 65%, #051154 100%);
+  color: #ffffff;
+  padding: calc(var(--bu) * 0.42) calc(var(--bu) * 1.0);
+}
+
+.fids[data-theme="cmj"] .bi-header--caa h1 {
+  font-size: calc(var(--bu) * 1.65);
+}
+
+.fids[data-theme="cmj"] .bi-thead {
+  background: #0a0c1c;
+  color: #dbe4ff;
+  border-bottom: 1px solid #26306e;
+}
+
+.fids[data-theme="cmj"] .bi-row {
+  font-size: calc(var(--bu) * 1.36);
+}
+
+.fids[data-theme="cmj"] .bi-row--odd  { background: #202556; }
+.fids[data-theme="cmj"] .bi-row--even { background: #10132e; }
+
+.bi-clock--green,
+.fids[data-theme="cmj"] .bi-clock,
+.fids[data-theme="kyd"] .bi-clock,
+.fids[data-theme="gni"] .bi-clock,
+.fids[data-theme="wot"] .bi-clock {
+  font-family: "Roboto Mono", Consolas, monospace;
+  color: #36f062;
+  text-shadow: 0 0 8px rgba(54, 240, 98, 0.55);
+  font-size: calc(var(--bu) * 1.75);
+}
+
+/* ==========================================================
+ * 14. 蘭嶼機場 KYD & 15. 綠島機場 GNI（德安離島看板＋琥珀 LED 跑馬燈）
+ * ========================================================== */
+.fids[data-theme="kyd"] {
+  background: repeating-linear-gradient(
+    90deg,
+    #181a1f 0 18px,
+    #b22222 18px 26px,
+    #e5e7eb 26px 30px,
+    #181a1f 30px 48px
+  );
+  padding: calc(var(--bu) * 0.55);
+}
+
+.fids[data-theme="kyd"] .bi-header--caa {
+  background: linear-gradient(90deg, #0d2d8a 0%, #1948c4 55%, #0a2066 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="kyd"] .bi-thead {
+  background: #0a1026;
+  color: #dbe7ff;
+  border-bottom: 1px solid #273b7a;
+}
+
+.fids[data-theme="kyd"] .bi-row--odd  { background: #18234a; }
+.fids[data-theme="kyd"] .bi-row--even { background: #0e1530; }
+
+/* 綠島德安酒紅頂飾 */
+.daily-air-ribbon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--bu) * 0.34) calc(var(--bu) * 1.25);
+  background: linear-gradient(90deg, #6e1f2a 0%, #862634 55%, #5c1822 100%);
+  color: #fff6e6;
+  font-size: calc(var(--bu) * 1.05);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid #f0b429;
+}
+
+.daily-air-ribbon__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.daily-air-ribbon__mark {
+  color: #ffd042;
+  font-size: 1.25em;
+}
+
+.daily-air-ribbon__right {
+  font-size: 0.9em;
+  color: #fde68a;
+}
+
+.fids[data-theme="gni"] .bi-header--caa {
+  background: linear-gradient(90deg, #0e3496 0%, #1a4ec8 58%, #0c2670 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="gni"] .bi-thead {
+  background: #0b1124;
+  color: #e4ecff;
+  border-bottom: 1px solid #263975;
+}
+
+.fids[data-theme="gni"] .bi-row--odd  { background: #192446; }
+.fids[data-theme="gni"] .bi-row--even { background: #0f162d; }
+
+/* 蘭嶼／綠島登機門琥珀色 LED 點陣跑馬燈 */
+.bi-marquee--amber-led {
+  background: #120d04;
+  background-image: radial-gradient(rgba(255, 190, 50, 0.14) 1px, transparent 0);
+  background-size: 4px 4px;
+  border-top: 2px solid #3c2a0c;
+  color: #ffc233;
+  font-family: "Roboto Mono", "Noto Sans TC", monospace;
+  text-shadow: 0 0 8px rgba(255, 194, 51, 0.8);
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================
+ * 16. 望安機場 WOT（澎湖精簡民航局藍條離島 LCD）
+ * ========================================================== */
+.fids[data-theme="wot"] .bi-header--caa {
+  background: linear-gradient(90deg, #1238b8 0%, #1e4fe0 55%, #0b2478 100%);
+  color: #ffffff;
+}
+
+.fids[data-theme="wot"] .bi-thead {
+  background: #0c1228;
+  color: #e0e9ff;
+  border-bottom: 1px solid #2b3f82;
+}
+
+.fids[data-theme="wot"] .bi-row {
+  font-size: calc(var(--bu) * 1.58);
+}
+
+.fids[data-theme="wot"] .bi-row--odd  { background: #1d274e; }
+.fids[data-theme="wot"] .bi-row--even { background: #121833; }
+
+.fids[data-theme="wot"] .bi-marquee {
+  background: linear-gradient(90deg, #0b2478 0%, #1740be 50%, #0b2478 100%);
+  border-top: 1px solid rgba(140, 185, 255, 0.4);
+}
+
+/* ==========================================================
+ * 17. 恆春機場 HCN（深藍金屬看板框「恆春機場資訊顯示看板」＋紅光 LED 點陣）
+ * ========================================================== */
+.fids[data-theme="hcn"] {
+  background: #14171f;
+  padding: calc(var(--bu) * 0.7);
+}
+
+.fids[data-theme="hcn"] .bi-screen {
+  background: #0d0606;
+  border: calc(var(--bu) * 0.55) solid #143a78;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+
+.fids[data-theme="hcn"] .bi-header--hcn {
+  background: linear-gradient(180deg, #1d4e9c 0%, #143a78 65%, #0e2a5a 100%);
+  color: #ffffff;
+  padding: calc(var(--bu) * 0.85) calc(var(--bu) * 1.6);
+  border-bottom: 3px solid #081833;
+  position: relative;
+}
+
+.fids[data-theme="hcn"] .bi-header--hcn .bi-header__title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.fids[data-theme="hcn"] .bi-header--hcn h1 {
+  font-size: calc(var(--bu) * 2.35);
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.hcn-sign__en {
+  font-family: var(--font-en);
+  font-size: calc(var(--bu) * 0.9);
+  letter-spacing: 0.18em;
+  color: #bfd7ff;
+  font-weight: 700;
+}
+
+.hcn-sign__corner {
+  position: absolute;
+  top: 6px;
+  width: calc(var(--bu) * 1.2);
+  height: calc(var(--bu) * 1.2);
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.hcn-sign__corner--l { left: 8px; border-left: 2px solid rgba(255, 255, 255, 0.55); }
+.hcn-sign__corner--r { right: 8px; border-right: 2px solid rgba(255, 255, 255, 0.55); }
+
+.fids[data-theme="hcn"] .bi-clock {
+  font-family: "Roboto Mono", Consolas, monospace;
+  color: #ff3224;
+  background: #140505;
+  padding: calc(var(--bu) * 0.22) calc(var(--bu) * 0.65);
+  border: 1px solid #3a1919;
+  border-radius: 4px;
+  text-shadow: 0 0 10px rgba(255, 50, 36, 0.85);
+}
+
+.fids[data-theme="hcn"] .bi-thead {
+  background: #16181f;
+  color: #e5ecff;
+  border-bottom: 2px solid #2b3140;
+}
+
+.fids[data-theme="hcn"] .bi-tbody {
+  background: #0c0606;
+  background-image: radial-gradient(rgba(255, 52, 36, 0.13) 1.2px, transparent 0);
+  background-size: 6px 6px;
+}
+
+.fids[data-theme="hcn"] .bi-row--odd  { background: rgba(255, 40, 28, 0.06); }
+.fids[data-theme="hcn"] .bi-row--even { background: transparent; }
+
+.fids[data-theme="hcn"] .bi-row {
+  color: #ff382b;
+  font-family: "Roboto Mono", "Noto Sans TC", monospace;
+  text-shadow: 0 0 9px rgba(255, 56, 43, 0.78);
+  border-bottom: 1px solid rgba(255, 60, 40, 0.15);
+}
+
+.hcn-st--red   { color: #ff3024; text-shadow: 0 0 10px rgba(255, 48, 36, 0.85); }
+.hcn-st--amber { color: #ffb829; text-shadow: 0 0 10px rgba(255, 184, 41, 0.85); }
+
+.bi-empty--hcn {
+  gap: calc(var(--bu) * 0.9);
+  padding: calc(var(--bu) * 1.5);
+  text-align: center;
+}
+
+.hcn-led-notice {
+  font-family: "Roboto Mono", "Noto Sans TC", monospace;
+  font-size: calc(var(--bu) * 2.75);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ff2e22;
+  text-shadow: 0 0 12px rgba(255, 46, 34, 0.92), 0 0 28px rgba(255, 46, 34, 0.45);
+}
+
+.hcn-led-sub {
+  font-family: "Roboto Mono", Consolas, monospace;
+  font-size: calc(var(--bu) * 1.05);
+  letter-spacing: 0.12em;
+  color: #ffb829;
+  text-shadow: 0 0 8px rgba(255, 184, 41, 0.7);
+}
+
+.bi-marquee--hcn-led {
+  background: #140505;
+  background-image: radial-gradient(rgba(255, 50, 36, 0.18) 1px, transparent 0);
+  background-size: 5px 5px;
+  border-top: 2px solid #2b1414;
+  color: #ff3428;
+  font-family: "Roboto Mono", "Noto Sans TC", monospace;
+  text-shadow: 0 0 9px rgba(255, 52, 40, 0.85);
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================
+ * 窄螢幕響應式微調
+ * ========================================================== */
+@media (max-width: 900px) {
+  .knh-shell {
+    grid-template-columns: 1fr;
+  }
+  .knh-sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem;
+  }
+  .knh-mascots,
+  .knh-sidebar__foot {
+    display: none;
+  }
+  .bi-pill__en {
+    display: none;
+  }
+  .hun-clocks {
+    gap: 0.5rem;
+    padding: 0.4rem;
+  }
+}

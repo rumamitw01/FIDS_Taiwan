@@ -1,0 +1,729 @@
+/* ==========================================================
+ * 桃園國際機場真實 FIDS 雙螢幕看板樣式｜Taoyuan Airport Authentic FIDS
+ * ========================================================== */
+:root {
+  --bezel: #07090e;
+  --panel-bg: #181d27;
+  --head-top: #333f54;
+  --head-mid: #1c2433;
+  --head-bot: #0e131d;
+  --row-odd-edge: #373e4f;
+  --row-odd-mid: #475064;
+  --row-even-edge: #212632;
+  --row-even-mid: #2b3242;
+  --gate-odd: #002bb8;
+  --gate-even: #002299;
+  --gate-head: #001f88;
+  --blue-bar: linear-gradient(
+    90deg,
+    #001b70 0%,
+    #003eb8 24%,
+    #1c7dff 40%,
+    #5cd2ff 48%,
+    #1c7dff 56%,
+    #003eb8 72%,
+    #001866 100%
+  );
+  --white: #f7faff;
+  --silver: #d5deed;
+  --muted: #92a4c2;
+  --yellow: #ffd000;
+  --green: #22ee44;
+  --red: #ff2b2b;
+  --red-box: #e60012;
+  --font-zh: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --font-en: "Roboto", "Roboto Condensed", "Noto Sans TC", Arial, sans-serif;
+  --font-cond: "Roboto Condensed", "Roboto", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background: var(--bezel);
+  color: var(--white);
+  font-family: var(--font-zh);
+  overflow: hidden;
+  user-select: none;
+}
+
+.fids {
+  --u: min(0.5vw, 0.92vh);
+  font-size: calc(var(--u) * 2);
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--bezel);
+  padding: calc(var(--u) * 0.7) calc(var(--u) * 0.9);
+  position: relative;
+}
+
+/* 單螢幕模式時放大字體 */
+.fids[data-layout="zh"],
+.fids[data-layout="en"] {
+  --u: min(0.82vw, 0.92vh);
+}
+
+/* ---------- 雙螢幕並排容器 ---------- */
+.screens {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 1.2);
+}
+
+.fids[data-layout="zh"] .screens {
+  grid-template-columns: 1fr;
+}
+.fids[data-layout="zh"] .screen--en {
+  display: none;
+}
+.fids[data-layout="en"] .screens {
+  grid-template-columns: 1fr;
+}
+.fids[data-layout="en"] .screen--zh {
+  display: none;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--panel-bg);
+  border: 2px solid #0f131c;
+  box-shadow: 0 0 1.8em rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.screen--en {
+  font-family: var(--font-en);
+}
+
+/* ---------- 頂部標題列（出發航班 + 翻頁時鐘 20:50 + 頁碼 1/3） ---------- */
+.screen__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--u) * 0.85) calc(var(--u) * 1.5);
+  background: linear-gradient(180deg, var(--head-top) 0%, var(--head-mid) 58%, var(--head-bot) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.screen__title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+}
+
+.screen__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 3.8);
+  height: calc(var(--u) * 2.5);
+  color: var(--white);
+  transition: transform 0.4s ease;
+}
+
+.screen__icon svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.fids[data-view="arr"] .screen__icon,
+.fids[data-view="belt"] .screen__icon {
+  transform: rotate(28deg);
+}
+
+.screen__heading {
+  font-size: calc(var(--u) * 2.55);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+  line-height: 1;
+}
+
+.screen--en .screen__heading {
+  font-family: var(--font-en);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.screen__meta {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.85);
+}
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.38);
+  padding: calc(var(--u) * 0.25) calc(var(--u) * 0.65);
+  border-radius: 999px;
+  font-size: calc(var(--u) * 0.98);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #e2e8f0;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.source-pill::before {
+  content: "";
+  width: calc(var(--u) * 0.55);
+  height: calc(var(--u) * 0.55);
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+  flex-shrink: 0;
+}
+
+.source-pill.is-live {
+  background: rgba(6, 46, 34, 0.78);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #d1fae5;
+}
+
+.source-pill.is-live::before {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.screen__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.25);
+  font-family: var(--font-en);
+}
+
+.clock-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--u) * 3.25);
+  padding: calc(var(--u) * 0.15) calc(var(--u) * 0.42);
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6f0 100%);
+  color: #172133;
+  font-size: calc(var(--u) * 2.25);
+  font-weight: 900;
+  line-height: 1.05;
+  border-radius: calc(var(--u) * 0.22);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.clock-colon {
+  font-size: calc(var(--u) * 2.15);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.screen__page {
+  font-family: var(--font-en);
+  font-size: calc(var(--u) * 1.9);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.03em;
+  min-width: calc(var(--u) * 3.1);
+  text-align: right;
+}
+
+/* ---------- 表格區 ---------- */
+.panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel__head,
+.row--flight,
+.row--hour {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: stretch;
+}
+
+/* 欄位標頭列：時間｜目的地｜班次資訊｜航廈｜登機門｜現況 */
+.panel__head {
+  background: #0d121b;
+  color: var(--white);
+  font-size: calc(var(--u) * 1.18);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.th {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--u) * 0.28) calc(var(--u) * 0.65);
+  white-space: nowrap;
+}
+
+.th.center {
+  justify-content: center;
+}
+
+.th.is-gate {
+  background: var(--gate-head);
+  justify-content: center;
+}
+
+/* 標頭下方標誌性藍光漸層橫條 */
+.panel__glow {
+  height: calc(var(--u) * 0.62);
+  background: var(--blue-bar);
+  box-shadow: 0 1px 6px rgba(45, 160, 255, 0.45);
+  z-index: 1;
+}
+
+/* 20 列固定高度網格（含整點分隔條與航班列） */
+.panel__body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(var(--rows-per-page, 20), 1fr);
+  overflow: hidden;
+  background: var(--row-even-edge);
+}
+
+/* ---------- 整點時段分隔列 (19:00, 21:00, 22:00, 23:00) ---------- */
+.row--hour {
+  background: var(--blue-bar);
+  font-family: var(--font-en);
+  font-size: calc(var(--u) * 1.48);
+  font-weight: 900;
+  color: var(--white);
+  border-top: 1px solid rgba(140, 215, 255, 0.35);
+  border-bottom: 1px solid rgba(0, 15, 60, 0.7);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.row--hour .hour-label {
+  grid-column: 1 / span 4;
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--u) * 0.65);
+  letter-spacing: 0.03em;
+}
+
+.row--hour .hour-gate {
+  background: rgba(0, 28, 140, 0.62);
+}
+
+.row--hour .hour-tail {
+  /* 現況欄延伸藍條 */
+}
+
+/* ---------- 航班資料列 ---------- */
+.row--flight {
+  font-size: calc(var(--u) * 1.42);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+}
+
+.row--flight.row--odd {
+  background: linear-gradient(
+    90deg,
+    var(--row-odd-edge) 0%,
+    var(--row-odd-mid) 46%,
+    var(--row-odd-edge) 100%
+  );
+}
+
+.row--flight.row--even {
+  background: linear-gradient(
+    90deg,
+    var(--row-even-edge) 0%,
+    var(--row-even-mid) 46%,
+    var(--row-even-edge) 100%
+  );
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--u) * 0.65);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 1. 時間欄 */
+.c-time {
+  font-family: var(--font-en);
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+/* 2. 目的地／出發地欄 (IATA 3碼 + 城市名) */
+.c-dest {
+  gap: calc(var(--u) * 0.45);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.c-dest .iata {
+  font-family: var(--font-en);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.c-dest .city-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3. 班次資訊欄（白底航空尾翼圖示 + 主班號 + 共掛班號同行） */
+.c-flight {
+  gap: calc(var(--u) * 0.55);
+  font-family: var(--font-en);
+}
+
+.tail-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 3.15);
+  height: calc(var(--u) * 1.78);
+  background: #ffffff;
+  border-radius: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  padding: 1px 2px;
+}
+
+.tail-badge img.airline-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tail-badge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.f-main {
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  min-width: calc(var(--u) * 4.9);
+}
+
+.f-cs {
+  font-size: 0.84em;
+  font-weight: 700;
+  color: var(--silver);
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. 航廈欄 */
+.c-term {
+  font-family: var(--font-en);
+  font-weight: 800;
+  justify-content: center;
+  color: var(--white);
+}
+
+/* 5. 登機門／轉盤欄（桃機招牌貫穿式深寶藍直欄） */
+.c-gate {
+  font-family: var(--font-en);
+  font-weight: 900;
+  justify-content: center;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.row--odd .c-gate {
+  background: var(--gate-odd);
+}
+
+.row--even .c-gate {
+  background: var(--gate-even);
+}
+
+/* 6. 現況欄 */
+.c-status {
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  padding: 0 calc(var(--u) * 0.55);
+}
+
+.screen--en .c-status {
+  font-family: var(--font-en);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.st-white {
+  color: var(--white);
+}
+
+.st-warn {
+  color: var(--yellow);
+}
+
+.st-bad {
+  color: var(--red);
+}
+
+.st-go {
+  color: var(--green);
+}
+
+.st-info {
+  color: #6fc3ff;
+}
+
+.st-dim {
+  color: var(--muted);
+}
+
+/* 最後登機 / FINAL CALL：滿版紅底白字方塊 */
+.st-final-box {
+  background: var(--red-box);
+  color: #ffffff;
+  justify-content: center;
+  margin: calc(var(--u) * 0.08) calc(var(--u) * 0.25);
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(230, 0, 18, 0.65);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: calc(var(--u) * 2.2);
+}
+
+/* ---------- 懸浮控制面板 ---------- */
+.controls {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  background: rgba(8, 13, 24, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 170, 255, 0.28);
+  border-radius: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 20;
+  font-size: 0.85rem;
+}
+
+.fids.show-controls .controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.controls button,
+.controls a {
+  font: inherit;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.38rem 0.72rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s;
+}
+
+.controls button:hover,
+.controls a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.controls button.is-active {
+  background: var(--yellow);
+  color: #0b1528;
+  font-weight: 800;
+}
+
+.controls .sep {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 0.15rem 0.2rem;
+}
+
+#terminal-btns {
+  display: flex;
+  gap: 0.3rem;
+}
+
+/* ---------- TDX 免費會員設定視窗 ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  width: min(38rem, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #121926;
+  border: 1px solid rgba(92, 210, 255, 0.35);
+  border-radius: 0.9rem;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.75);
+  color: var(--white);
+  font-size: 0.92rem;
+  user-select: text;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal__header h2 {
+  font-size: 1.1rem;
+  color: var(--yellow);
+}
+
+.modal__close {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal__body {
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.quota-box {
+  background: rgba(0, 62, 184, 0.22);
+  border: 1px solid rgba(92, 210, 255, 0.35);
+  border-radius: 0.6rem;
+  padding: 0.75rem 0.95rem;
+  line-height: 1.55;
+  font-size: 0.86rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field__label {
+  font-weight: 700;
+  color: var(--silver);
+  font-size: 0.85rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0a0f18;
+  color: var(--white);
+  font: inherit;
+}
+
+.modal__tips {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0.55rem;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--silver);
+}
+
+.modal__tips ul {
+  margin-top: 0.35rem;
+  padding-left: 1.2rem;
+}
+
+.modal__tips code {
+  color: var(--yellow);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 0.45rem;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn--secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.btn--primary {
+  background: var(--yellow);
+  color: #0b1528;
+}
+
+@media (max-width: 900px) {
+  .screens {
+    grid-template-columns: 1fr;
+  }
+  .fids[data-layout="dual"] .screen--en {
+    display: none;
+  }
+}

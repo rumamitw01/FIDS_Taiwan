@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>航班資訊顯示系統 FIDS｜桃園國際機場 Taoyuan International Airport</title>
+  <meta name="description" content="桃園國際機場及台灣各機場航班資訊顯示系統（FIDS）看板：真實還原桃機中英雙螢幕直立並排看板、時段分隔線、尾翼標誌與 TDX 免費會員即時串接。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Roboto+Condensed:wght@500;700&family=Roboto+Mono:wght@500;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/board.css?v=9" />
+  <link rel="stylesheet" href="css/airport-themes.css?v=1" />
+</head>
+<body>
+  <main class="fids" id="fids" data-view="dep" data-layout="dual" data-theme="tpe">
+    <!-- 各機場專屬原貌單螢幕／複合看板容器（非桃機預設啟用） -->
+    <div class="bilingual-stage" id="bilingual-stage" hidden></div>
+
+    <!-- 雙螢幕容器：左螢幕（中文）、右螢幕（英文），完全還原桃園機場實景 -->
+    <div class="screens" id="screens">
+      <!-- 左側：中文看板 -->
+      <section class="screen screen--zh" aria-label="中文航班看板">
+        <header class="screen__header">
+          <div class="screen__title">
+            <span class="screen__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 24" fill="currentColor">
+                <path d="M33.8 7.2c.9-.3 1.5.2 1.2 1.1-.4 1.1-1.6 2-3.2 2.5l-11.2 3.6-6.2 6.8-2.6.8 2.8-6.2-6.8 2.2-3.2 2.5-1.8.5 1.5-3.9-2.1-3.4 1.8-.6 3.7 1.3 6.8-2.2-7.2-5.4 2.6-.8 9.8 4.6 10.7-3.4c1.2-.4 2.1-.3 2.6 0z"/>
+              </svg>
+            </span>
+            <h1 class="screen__heading" id="title-zh">出發航班</h1>
+          </div>
+          <div class="screen__meta">
+            <div class="source-pill" id="source-zh">自動偵測中…</div>
+            <div class="screen__clock" id="clock-zh" aria-live="off">
+              <span class="clock-box" id="zh-hh">--</span>
+              <span class="clock-colon">:</span>
+              <span class="clock-box" id="zh-mm">--</span>
+            </div>
+            <div class="screen__page" id="page-zh">1/3</div>
+          </div>
+        </header>
+
+        <div class="panel">
+          <div class="panel__head" id="head-zh" role="row"></div>
+          <div class="panel__glow" aria-hidden="true"></div>
+          <div class="panel__body" id="body-zh" role="rowgroup"></div>
+        </div>
+      </section>
+
+      <!-- 右側：英文看板 -->
+      <section class="screen screen--en" aria-label="English Flight Display">
+        <header class="screen__header">
+          <div class="screen__title">
+            <span class="screen__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 24" fill="currentColor">
+                <path d="M33.8 7.2c.9-.3 1.5.2 1.2 1.1-.4 1.1-1.6 2-3.2 2.5l-11.2 3.6-6.2 6.8-2.6.8 2.8-6.2-6.8 2.2-3.2 2.5-1.8.5 1.5-3.9-2.1-3.4 1.8-.6 3.7 1.3 6.8-2.2-7.2-5.4 2.6-.8 9.8 4.6 10.7-3.4c1.2-.4 2.1-.3 2.6 0z"/>
+              </svg>
+            </span>
+            <h1 class="screen__heading" id="title-en">Departure</h1>
+          </div>
+          <div class="screen__meta">
+            <div class="source-pill" id="source-en">Detecting…</div>
+            <div class="screen__clock" id="clock-en" aria-live="off">
+              <span class="clock-box" id="en-hh">--</span>
+              <span class="clock-colon">:</span>
+              <span class="clock-box" id="en-mm">--</span>
+            </div>
+            <div class="screen__page" id="page-en">1/3</div>
+          </div>
+        </header>
+
+        <div class="panel">
+          <div class="panel__head" id="head-en" role="row"></div>
+          <div class="panel__glow" aria-hidden="true"></div>
+          <div class="panel__body" id="body-en" role="rowgroup"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 懸浮控制面板（滑鼠移動時浮現，已鎖定自動偵測，無手動設定按鈕） -->
+    <div class="controls" id="controls" aria-label="控制面板">
+      <a id="btn-home" href="index.html" title="回到機場列表">⌂</a>
+      <span class="sep"></span>
+      <button data-view="dep">出發 Dep</button>
+      <button data-view="arr">抵達 Arr</button>
+      <button data-view="belt">轉盤 Belt</button>
+      <button data-view="counter">櫃檯 Check-in</button>
+      <span class="sep"></span>
+      <span id="terminal-btns"></span>
+      <span class="sep"></span>
+      <button id="btn-layout" title="切換雙螢幕並排／單螢幕 (L)">雙螢幕 Dual</button>
+      <button id="btn-auto" title="出發／抵達自動輪播 (空白鍵)">自動 Auto</button>
+      <button id="btn-fullscreen" title="全螢幕 Fullscreen (F)">⛶</button>
+    </div>
+  </main>
+
+  <script src="js/data-common.js?v=9"></script>
+  <script src="js/airport-themes.js?v=1"></script>
+  <script src="js/sample-provider.js?v=9"></script>
+  <script src="js/tdx-provider.js?v=10"></script>
+  <script src="js/engine.js?v=10"></script>
+</body>
+</html>
